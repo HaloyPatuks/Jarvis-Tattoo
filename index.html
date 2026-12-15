@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<title>JARVIS TATTOO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--bg:#050b10;--panel:#0b1720;--panel2:#0e202b;--line:#174052;--cyan:#55eaff;--muted:#8aa5b2;--white:#e9faff;--red:#ff6678;--green:#65f0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123141 0,#07111a 45%,#03070b 100%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#102632;color:var(--white);font-weight:650}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#1c9db1,#176071);border-color:#55eaff;color:#001219}button.danger{border-color:#733b49;color:#ff9ba7;background:#29131b}button.ghost{background:transparent}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#061119;color:var(--white);outline:none;font-size:16px}textarea{min-height:80px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+.app{max-width:760px;margin:0 auto;padding:16px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px 16px}.brand{letter-spacing:3px;font-size:17px;font-weight:800;color:var(--cyan)}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}.clock{text-align:right;font-variant-numeric:tabular-nums}.clock strong{display:block;font-size:20px}.clock span{font-size:11px;color:var(--muted)}
+nav{display:flex;gap:8px;margin:16px 0;overflow:auto}nav button{white-space:nowrap;padding:10px 6px;font-size:12px;flex:1;letter-spacing:.3px}nav button.active{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px #55eaff22}
+.card{background:linear-gradient(145deg,#0d1c26ee,#08131bee);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 8px 28px #0005;scroll-margin-top:12px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.muted{color:var(--muted)}.timer{text-align:center;padding:25px 14px}.timer-value{font-size:clamp(42px,12vw,66px);font-weight:300;letter-spacing:2px;font-variant-numeric:tabular-nums;color:var(--cyan);text-shadow:0 0 22px #55eaff55;margin:16px 0 6px}.timer-client{font-size:19px;font-weight:700;margin-top:12px}.timer-project{color:var(--muted);font-size:13px;margin-top:5px}.live-amount{color:var(--green);font-size:16px;min-height:22px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}.controls button{min-width:92px}#startBtn,#pauseBtn,#stopBtn{min-width:120px;padding:15px 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#07131b;border:1px solid #153544;border-radius:12px;padding:13px}.stat strong{display:block;font-size:20px;color:var(--cyan);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat strong.money{color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #16303b}.row:last-child{border:0}.row-title{font-weight:650}.row small,.proj small,.client-head small{display:block;color:var(--muted);margin-top:4px}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.actions button,.small-btn{padding:8px 10px;font-size:12px}.small-btn{margin-top:6px}
+.client-block{padding:14px 0;border-bottom:1px solid #16303b}.client-block:last-child{border:0}.client-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.client-notes{white-space:pre-wrap}
+.proj{margin:10px 0 0 8px;padding:11px 12px;background:#07131b;border:1px solid #153544;border-radius:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}.proj.selected{border-color:var(--cyan);box-shadow:0 0 12px #55eaff22}
+.money{color:var(--green)!important}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{text-align:center;color:var(--muted);padding:24px 10px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-title h2{font-size:17px;margin:0}.hidden{display:none!important}.notice{font-size:12px;line-height:1.5;color:var(--muted)}.badge{font-size:10px;color:var(--cyan);border:1px solid #1c596b;padding:4px 7px;border-radius:20px}
+.home-pick{margin-top:16px;text-align:left}.link{background:none;border:0;color:var(--cyan);padding:10px 0 0;font-weight:600;font-size:14px}
+.warn{border-color:#6b5a1d;background:linear-gradient(145deg,#211c0bee,#14110aee)}.warn .eyebrow{color:#ffd166}.alert-state{color:#ffd166!important}
+footer{text-align:center;color:#54717e;font-size:10px;padding:20px 0 8px;letter-spacing:1px}
+@media(max-width:430px){.card{padding:14px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div><div class="brand">JARVIS <span style="color:#e9faff">TATTOO</span></div><div class="sub">STUDIO SESSION SYSTEM</div></div>
+ <div class="clock"><strong id="clock">--:--</strong><span id="date">--</span></div>
+</header>
+<nav>
+ <button class="active" data-tab="home">ACCUEIL</button>
+ <button data-tab="clients">CLIENTS</button>
+ <button data-tab="history">SÉANCES</button>
+ <button data-tab="settings">RÉGLAGES</button>
+</nav>
+
+<!-- ACCUEIL -->
+<section id="home" class="view">
+ <div class="card warn hidden" id="backupWarn">
+  <div class="eyebrow">Sauvegarde</div>
+  <p class="notice" id="backupWarnText"></p>
+  <button class="primary" id="backupWarnBtn" style="width:100%">EXPORTER MAINTENANT</button>
+ </div>
+ <div class="card timer">
+  <div class="eyebrow">Session de tatouage</div>
+  <div class="timer-client" id="activeClient"></div>
+  <div class="timer-project" id="activeProject"></div>
+  <div class="timer-value" id="timer">00:00:00</div>
+  <div class="live-amount" id="liveAmount"></div>
+  <div class="muted" style="font-size:12px" id="timerState">EN ATTENTE</div>
+
+  <div class="home-pick" id="homePick">
+   <label for="homeProject">Projet à tatouer</label>
+   <select id="homeProject"></select>
+   <button class="link" id="quickToggle">+ Nouveau client / projet</button>
+  </div>
+
+  <div class="home-pick hidden" id="quickCard">
+   <label>Nom du client *</label>
+   <input id="qClient" list="clientsDL" placeholder="Nouveau ou déjà enregistré" autocomplete="off">
+   <datalist id="clientsDL"></datalist>
+   <label>Tatouage / emplacement *</label>
+   <input id="qProject" placeholder="Ex. Patutiki – avant-bras">
+   <label>Tarif horaire (facultatif)</label>
+   <input id="qRate" inputmode="decimal" placeholder="0">
+   <div class="controls"><button class="primary" id="qSave">CRÉER ET CHOISIR</button><button class="ghost" id="qCancel">ANNULER</button></div>
+  </div>
+
+  <div class="controls">
+   <button class="primary" id="startBtn">START</button>
+   <button id="pauseBtn">PAUSE</button>
+   <button class="danger" id="stopBtn">STOP</button>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="stat"><strong id="todayTime">0 h 00</strong><span>TEMPS AUJOURD’HUI</span></div>
+  <div class="stat"><strong class="money" id="todayMoney">0</strong><span>GAGNÉ AUJOURD’HUI</span></div>
+  <div class="stat"><strong id="allTime">0 h 00</strong><span>TEMPS TOTAL</span></div>
+  <div class="stat"><strong id="sessionCount">0</strong><span>SÉANCES TERMINÉES</span></div>
+ </div>
+</section>
+
+<!-- CLIENTS & PROJETS -->
+<section id="clients" class="view hidden">
+ <div class="card">
+  <div class="section-title"><h2>Clients &amp; projets</h2><button class="primary" id="addClientBtn">+ CLIENT</button></div>
+  <input id="clientSearch" placeholder="Rechercher un client…" style="margin-top:12px" autocomplete="off">
+  <div id="clientList"></div>
+ </div>
+
+ <div class="card hidden" id="clientFormCard">
+  <h2 id="clientFormTitle">Nouveau client</h2>
+  <label>Nom du client *</label><input id="clientName" placeholder="Nom et prénom">
+  <label>Téléphone</label><input id="clientPhone" type="tel" placeholder="Téléphone">
+  <label>Notes</label><textarea id="clientNotes" placeholder="Notes (facultatif)"></textarea>
+  <div class="controls"><button class="primary" id="saveClientBtn">ENREGISTRER</button><button class="ghost" id="cancelClientBtn">ANNULER</button><button class="danger hidden" id="deleteClientBtn">SUPPRIMER</button></div>
+ </div>
+
+ <div class="card hidden" id="projectFormCard">
+  <h2 id="projectFormTitle">Nouveau projet</h2>
+  <label>Client *</label><select id="projectClient"></select>
+  <label>Tatouage / emplacement *</label><input id="projectName" placeholder="Ex. Patutiki – avant-bras">
+  <div class="form-grid">
+   <div><label>Tarif horaire</label><input id="projectRate" inputmode="decimal" placeholder="0"></div>
+   <div><label>Acompte reçu</label><input id="projectDeposit" inputmode="decimal" placeholder="0"></div>
+  </div>
+  <div class="controls"><button class="primary" id="saveProjectBtn">ENREGISTRER</button><button class="ghost" id="cancelProjectBtn">ANNULER</button><button class="danger hidden" id="deleteProjectBtn">SUPPRIMER</button></div>
+ </div>
+</section>
+
+<!-- SÉANCES -->
+<section id="history" class="view hidden">
+ <div class="card">
+  <div class="section-title"><h2>Séances</h2><button class="primary" id="addSessionBtn">+ SÉANCE</button></div>
+  <p class="notice">STOP oublié ou chrono pas lancé ? Touche MODIFIER pour corriger la durée, ou « + SÉANCE » pour l’ajouter à la main.</p>
+  <div id="historyList"></div>
+ </div>
+ <div class="card hidden" id="sessionFormCard">
+  <h2 id="sessionFormTitle">Modifier la séance</h2>
+  <label>Projet *</label><select id="sessionProjectSel"></select>
+  <label>Date et heure de début</label><input id="sessionStart" type="datetime-local">
+  <div class="form-grid">
+   <div><label>Durée : heures</label><input id="sessionH" inputmode="numeric" placeholder="0"></div>
+   <div><label>Minutes</label><input id="sessionM" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <div class="controls"><button class="primary" id="saveSessionBtn">ENREGISTRER</button><button class="ghost" id="cancelSessionBtn">ANNULER</button><button class="danger hidden" id="deleteSessionBtn">SUPPRIMER</button></div>
+ </div>
+</section>
+
+<!-- RÉGLAGES -->
+<section id="settings" class="view hidden">
+ <div class="card">
+  <h2>Réglages</h2>
+  <label>Devise affichée</label><input id="currency" placeholder="XPF">
+  <p class="notice" id="offlineStatus" style="margin-top:14px"></p>
+ </div>
+ <div class="card">
+  <h2>Sauvegarde des données</h2>
+  <p class="notice" id="lastExportText"></p>
+  <button class="primary" id="exportBtn" style="width:100%;margin:8px 0">EXPORTER LA SAUVEGARDE</button>
+  <label>Restaurer une sauvegarde JSON</label><input type="file" id="importFile" accept=".json,application/json">
+  <p class="notice">L’import remplace les données actuellement présentes sur cet appareil.</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">Pour ne rien perdre sur iPhone</div>
+  <p class="notice">Ouvre toujours JARVIS depuis son icône sur l’écran d’accueil, pas depuis Safari : l’icône et Safari ont chacun leurs propres données. Depuis l’icône, l’appli marche sans internet et Safari n’efface pas tes données. Exporte quand même une sauvegarde chaque semaine et range-la dans iCloud Drive.</p>
+ </div>
+</section>
+<footer>JARVIS TATTOO · DONNÉES SUR CET APPAREIL · FONCTIONNE HORS LIGNE</footer>
+</div>
+
+<script>
+const KEY='jarvis_tattoo_local_v1';
+const DAY=86400000;
+const $=id=>document.getElementById(id);
+
+/* ---------- Données ---------- */
+function fresh(){return{clients:[],projects:[],sessions:[],active:null,selectedProject:null,settings:{currency:'XPF'},lastExport:null}}
+function normalize(d){
+ if(!d||typeof d!=='object')d={};
+ ['clients','projects','sessions'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
+ if(!d.settings||typeof d.settings!=='object')d.settings={};
+ if(typeof d.settings.currency!=='string')d.settings.currency='XPF';
+ if(!d.active)d.active=null;
+ if(!d.selectedProject)d.selectedProject=null;
+ if(!d.lastExport)d.lastExport=null;
+ d.projects.forEach(p=>{p.rate=Number(p.rate)||0;p.deposit=Number(p.deposit)||0;if(!p.createdAt)p.createdAt=0});
+ return d}
+let db;
+try{db=normalize(JSON.parse(localStorage.getItem(KEY)))}catch(e){db=fresh()}
+let editingClient=null,editingProject=null,editingSession=null;
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(db))}
+ catch(e){alert('Impossible d’enregistrer sur cet appareil. Exporte une sauvegarde tout de suite (onglet RÉGLAGES).')}
+ renderAll()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function num(v){return Math.max(0,parseFloat(String(v).replace(/\s/g,'').replace(',','.'))||0)}
+
+/* ---------- Format ---------- */
+function fmt(ms){let s=Math.max(0,Math.floor(ms/1000));let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return[h,m,sec].map(x=>String(x).padStart(2,'0')).join(':')}
+function shortHours(ms){let m=Math.floor(ms/60000);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')}
+function money(v){const c=(db.settings.currency||'').trim();return(Math.round(v*100)/100).toLocaleString('fr-FR',{maximumFractionDigits:2})+(c?' '+c:'')}
+function toLocalInput(ts){return new Date(ts-new Date(ts).getTimezoneOffset()*60000).toISOString().slice(0,16)}
+
+/* ---------- Accès ---------- */
+function project(id){return db.projects.find(p=>p.id===id)}
+function client(id){return db.clients.find(c=>c.id===id)}
+function label(p){const c=p&&client(p.clientId);return(c?c.name:'Client')+' — '+(p?p.name:'Projet')}
+function elapsed(a){if(!a)return 0;return a.workMs+(a.status==='running'?Math.max(0,Date.now()-a.segmentStart):0)}
+function projectMs(p){return db.sessions.filter(s=>s.projectId===p.id).reduce((v,s)=>v+s.workMs,0)+(db.active&&db.active.projectId===p.id?elapsed(db.active):0)}
+function amount(ms,p){return p&&p.rate?ms/3600000*p.rate:0}
+function lastUsed(p){let t=p.createdAt||0;db.sessions.forEach(s=>{if(s.projectId===p.id&&s.startedAt>t)t=s.startedAt});return t}
+function sortedProjects(){return db.projects.slice().sort((a,b)=>lastUsed(b)-lastUsed(a))}
+function sortedClients(){return db.clients.slice().sort((a,b)=>a.name.localeCompare(b.name,'fr'))}
+
+/* ---------- Petits outils DOM ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function btn(text,cls,fn){const b=el('button',cls,text);b.onclick=fn;return b}
+function fillSelect(sel,items,placeholder){sel.innerHTML='';if(placeholder!=null)sel.append(new Option(placeholder,''));items.forEach(([v,t])=>sel.append(new Option(t,v)))}
+function show(card){card.classList.remove('hidden');setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),30)}
+function hide(id){$(id).classList.add('hidden')}
+function showTab(name){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==name));
+ renderAll();window.scrollTo(0,0)}
+
+/* ---------- Chrono ---------- */
+function start(){
+ if(db.active){if(db.active.status==='paused'){db.active.status='running';db.active.segmentStart=Date.now();save()}return}
+ const p=project(db.selectedProject);
+ if(!p){alert('Choisis d’abord un projet, ou crée-le avec « + Nouveau client / projet ».');return}
+ const now=Date.now();
+ db.active={id:uid(),projectId:p.id,status:'running',startedAt:now,segmentStart:now,workMs:0};save()}
+function pause(){const a=db.active;if(!a||a.status!=='running')return;a.workMs+=Date.now()-a.segmentStart;a.status='paused';save()}
+function stop(){
+ const a=db.active;if(!a)return;
+ if(!confirm('Terminer cette séance ?'))return;
+ const now=Date.now();if(a.status==='running')a.workMs+=now-a.segmentStart;
+ db.sessions.unshift({id:a.id,projectId:a.projectId,startedAt:a.startedAt,endedAt:now,workMs:a.workMs,pausedMs:Math.max(0,now-a.startedAt-a.workMs)});
+ db.active=null;save()}
+
+/* ---------- Rendu ---------- */
+function renderTimer(){
+ const a=db.active,p=project(a?a.projectId:db.selectedProject),c=p&&client(p.clientId);
+ $('timer').textContent=a?fmt(elapsed(a)):'00:00:00';
+ $('activeClient').textContent=p?(c?c.name:'Client supprimé'):'Aucun projet choisi';
+ $('activeProject').textContent=p?p.name:'Choisis ou crée un projet ci-dessous';
+ $('liveAmount').textContent=a&&p&&p.rate?money(amount(elapsed(a),p)):'';
+ const long=a&&a.status==='running'&&Date.now()-a.startedAt>10*3600000;
+ $('timerState').textContent=!a?(p?'PRÊT — APPUIE SUR START':'EN ATTENTE'):a.status==='running'?(long?'EN COURS DEPUIS PLUS DE 10 H — STOP OUBLIÉ ?':'SESSION EN COURS'):'EN PAUSE';
+ $('timerState').classList.toggle('alert-state',!!long);
+ $('startBtn').classList.toggle('hidden',!!a&&a.status==='running');
+ $('startBtn').textContent=a&&a.status==='paused'?'REPRENDRE':'START';
+ $('pauseBtn').classList.toggle('hidden',!a||a.status!=='running');
+ $('stopBtn').classList.toggle('hidden',!a)}
+
+function renderHome(){
+ const a=db.active;
+ $('homePick').classList.toggle('hidden',!!a);
+ if(a)hide('quickCard');
+ fillSelect($('homeProject'),sortedProjects().map(p=>[p.id,label(p)]),db.projects.length?'— Choisir un projet —':'Aucun projet : crée-en un ↓');
+ $('homeProject').value=project(db.selectedProject)?db.selectedProject:'';
+ const dl=$('clientsDL');dl.innerHTML='';sortedClients().forEach(c=>dl.append(new Option(c.name,c.name)));
+ const age=db.lastExport?Date.now()-db.lastExport:Infinity;
+ $('backupWarn').classList.toggle('hidden',!db.sessions.length||age<7*DAY);
+ $('backupWarnText').textContent=db.lastExport
+  ?'Dernière sauvegarde il y a '+Math.floor(age/DAY)+' jours. Exporte-en une nouvelle pour ne rien perdre.'
+  :'Tu n’as encore jamais exporté de sauvegarde. Fais-le maintenant pour ne rien perdre.'}
+
+function renderStats(){
+ const today=new Date().toDateString();let tMs=0,tMoney=0,all=0;
+ db.sessions.forEach(s=>{all+=s.workMs;if(new Date(s.startedAt).toDateString()===today){tMs+=s.workMs;tMoney+=amount(s.workMs,project(s.projectId))}});
+ if(db.active){const e=elapsed(db.active);all+=e;if(new Date(db.active.startedAt).toDateString()===today){tMs+=e;tMoney+=amount(e,project(db.active.projectId))}}
+ $('todayTime').textContent=shortHours(tMs);$('todayMoney').textContent=money(tMoney);
+ $('allTime').textContent=shortHours(all);$('sessionCount').textContent=db.sessions.length}
+
+function renderClients(){
+ const list=$('clientList');list.innerHTML='';
+ const q=$('clientSearch').value.trim().toLowerCase();
+ const cs=sortedClients().filter(c=>!q||c.name.toLowerCase().includes(q)||(c.phone||'').includes(q));
+ if(!cs.length){list.append(el('div','empty',db.clients.length?'Aucun résultat.':'Aucun client. Touche « + CLIENT », ou crée-le directement depuis l’accueil.'));return}
+ cs.forEach(c=>{
+  const block=el('div','client-block'),head=el('div','client-head'),info=el('div');
+  const ps=db.projects.filter(p=>p.clientId===c.id).sort((a,b)=>lastUsed(b)-lastUsed(a));
+  info.append(el('div','row-title',c.name),el('small',null,[c.phone,ps.length+' projet(s)'].filter(Boolean).join(' · ')));
+  if(c.notes)info.append(el('small','client-notes',c.notes));
+  const act=el('div','actions');
+  act.append(btn('+ PROJET','',()=>openProjectForm(null,c.id)),btn('MODIFIER','',()=>openClientForm(c.id)));
+  head.append(info,act);block.append(head);
+  ps.forEach(p=>{
+   const ms=projectMs(p),n=db.sessions.filter(s=>s.projectId===p.id).length;
+   const row=el('div','proj'+(p.id===db.selectedProject?' selected':'')),pi=el('div');
+   let line=n+' séance(s) · '+shortHours(ms);if(p.rate)line+=' · '+money(amount(ms,p));
+   pi.append(el('div','row-title',p.name),el('small',null,line));
+   const parts=[];if(p.deposit)parts.push('Acompte '+money(p.deposit));if(p.rate)parts.push('Reste '+money(Math.max(0,amount(ms,p)-p.deposit)));
+   if(parts.length)pi.append(el('small','money',parts.join(' · ')));
+   const pa=el('div','actions');
+   pa.append(btn('CHOISIR','primary',()=>choose(p.id)),btn('MODIFIER','',()=>openProjectForm(p.id)));
+   row.append(pi,pa);block.append(row)});
+  list.append(block)})}
+
+function renderHistory(){
+ const list=$('historyList');list.innerHTML='';
+ if(!db.sessions.length){list.append(el('div','empty','Aucune séance terminée.'));return}
+ db.sessions.slice().sort((a,b)=>b.startedAt-a.startedAt).forEach(s=>{
+  const p=project(s.projectId),c=p&&client(p.clientId),d=new Date(s.startedAt);
+  const row=el('div','row'),info=el('div'),right=el('div');right.style.textAlign='right';
+  info.append(el('div','row-title',c?c.name:'Client supprimé'),el('small',null,(p?p.name:'Projet supprimé')+' · '+d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})));
+  const b=el('b',null,shortHours(s.workMs));b.style.color='var(--cyan)';right.append(b);
+  if(p&&p.rate)right.append(el('small','money',money(amount(s.workMs,p))));
+  right.append(btn('MODIFIER','small-btn',()=>openSessionForm(s.id)));
+  row.append(info,right);list.append(row)})}
+
+function renderSettings(){
+ if(document.activeElement!==$('currency'))$('currency').value=db.settings.currency;
+ $('lastExportText').textContent=db.lastExport
+  ?'Dernière sauvegarde exportée le '+new Date(db.lastExport).toLocaleDateString('fr-FR')+'.'
+  :'Aucune sauvegarde exportée pour l’instant. Tes données sont seulement sur cet appareil.'}
+
+function renderAll(){renderHome();renderTimer();renderStats();renderClients();renderHistory();renderSettings()}
+
+/* ---------- Actions clients / projets ---------- */
+function choose(pid){
+ if(db.active&&db.active.projectId!==pid){alert('Termine d’abord la séance en cours avant de changer de projet.');return}
+ db.selectedProject=pid;save();showTab('home')}
+
+function openClientForm(id){
+ editingClient=id;const c=id?client(id):null;
+ $('clientFormTitle').textContent=c?'Modifier le client':'Nouveau client';
+ $('clientName').value=c?c.name:'';$('clientPhone').value=c?c.phone||'':'';$('clientNotes').value=c?c.notes||'':'';
+ $('deleteClientBtn').classList.toggle('hidden',!c);hide('projectFormCard');show($('clientFormCard'))}
+function saveClient(){
+ const name=$('clientName').value.trim();if(!name){alert('Indique le nom du client.');return}
+ const data={name,phone:$('clientPhone').value.trim(),notes:$('clientNotes').value.trim()};
+ if(editingClient&&client(editingClient))Object.assign(client(editingClient),data);else db.clients.push({id:uid(),...data});
+ hide('clientFormCard');save()}
+function deleteClient(){
+ const c=client(editingClient);if(!c)return;
+ const ps=db.projects.filter(p=>p.clientId===c.id).map(p=>p.id);
+ if(db.active&&ps.includes(db.active.projectId)){alert('Une séance est en cours pour ce client. Termine-la d’abord.');return}
+ const ns=db.sessions.filter(s=>ps.includes(s.projectId)).length;
+ if(!confirm('Supprimer '+c.name+' ?\n'+ps.length+' projet(s) et '+ns+' séance(s) seront aussi supprimés. C’est définitif.'))return;
+ db.clients=db.clients.filter(x=>x.id!==c.id);db.projects=db.projects.filter(p=>!ps.includes(p.id));db.sessions=db.sessions.filter(s=>!ps.includes(s.projectId));
+ if(ps.includes(db.selectedProject))db.selectedProject=null;
+ hide('clientFormCard');save()}
+
+function openProjectForm(id,clientId){
+ if(!db.clients.length){alert('Crée d’abord une fiche client.');return}
+ editingProject=id;const p=id?project(id):null;
+ fillSelect($('projectClient'),sortedClients().map(c=>[c.id,c.name]));
+ $('projectClient').value=p?p.clientId:(clientId||sortedClients()[0].id);
+ $('projectFormTitle').textContent=p?'Modifier le projet':'Nouveau projet';
+ $('projectName').value=p?p.name:'';$('projectRate').value=p&&p.rate?p.rate:'';$('projectDeposit').value=p&&p.deposit?p.deposit:'';
+ $('deleteProjectBtn').classList.toggle('hidden',!p);hide('clientFormCard');show($('projectFormCard'))}
+function saveProject(){
+ const clientId=$('projectClient').value,name=$('projectName').value.trim();
+ if(!clientId||!name){alert('Choisis un client et donne un nom au projet.');return}
+ const data={clientId,name,rate:num($('projectRate').value),deposit:num($('projectDeposit').value)};
+ if(editingProject&&project(editingProject))Object.assign(project(editingProject),data);
+ else db.projects.push({id:uid(),...data,createdAt:Date.now()});
+ hide('projectFormCard');save()}
+function deleteProject(){
+ const p=project(editingProject);if(!p)return;
+ if(db.active&&db.active.projectId===p.id){alert('Une séance est en cours sur ce projet. Termine-la d’abord.');return}
+ const ns=db.sessions.filter(s=>s.projectId===p.id).length;
+ if(!confirm('Supprimer le projet « '+p.name+' » ?\nSes '+ns+' séance(s) seront aussi supprimées. C’est définitif.'))return;
+ db.projects=db.projects.filter(x=>x.id!==p.id);db.sessions=db.sessions.filter(s=>s.projectId!==p.id);
+ if(db.selectedProject===p.id)db.selectedProject=null;
+ hide('projectFormCard');save()}
+
+function quickCreate(){
+ const cn=$('qClient').value.trim(),pn=$('qProject').value.trim();
+ if(!cn||!pn){alert('Indique le nom du client et le tatouage.');return}
+ let c=db.clients.find(x=>x.name.trim().toLowerCase()===cn.toLowerCase());
+ if(!c){c={id:uid(),name:cn,phone:'',notes:''};db.clients.push(c)}
+ const p={id:uid(),clientId:c.id,name:pn,rate:num($('qRate').value),deposit:0,createdAt:Date.now()};
+ db.projects.push(p);db.selectedProject=p.id;
+ ['qClient','qProject','qRate'].forEach(i=>$(i).value='');hide('quickCard');save()}
+
+/* ---------- Actions séances ---------- */
+function openSessionForm(id){
+ if(!db.projects.length){alert('Crée d’abord un projet.');return}
+ editingSession=id;const s=id?db.sessions.find(x=>x.id===id):null;
+ fillSelect($('sessionProjectSel'),sortedProjects().map(p=>[p.id,label(p)]),'— Choisir un projet —');
+ $('sessionProjectSel').value=s?(project(s.projectId)?s.projectId:''):(project(db.selectedProject)?db.selectedProject:'');
+ $('sessionStart').value=toLocalInput(s?s.startedAt:Date.now());
+ const m=s?Math.round(s.workMs/60000):0;$('sessionH').value=s?Math.floor(m/60):'';$('sessionM').value=s?m%60:'';
+ $('sessionFormTitle').textContent=s?'Modifier la séance':'Ajouter une séance';
+ $('deleteSessionBtn').classList.toggle('hidden',!s);show($('sessionFormCard'))}
+function saveSession(){
+ const pid=$('sessionProjectSel').value;if(!pid){alert('Choisis un projet.');return}
+ const startTs=new Date($('sessionStart').value).getTime();if(isNaN(startTs)){alert('Indique la date de début.');return}
+ const workMs=(Math.floor(num($('sessionH').value))*60+Math.floor(num($('sessionM').value)))*60000;
+ if(workMs<=0){alert('Indique une durée.');return}
+ const s=editingSession&&db.sessions.find(x=>x.id===editingSession);
+ if(s)Object.assign(s,{projectId:pid,startedAt:startTs,workMs,endedAt:startTs+workMs+(s.pausedMs||0)});
+ else db.sessions.unshift({id:uid(),projectId:pid,startedAt:startTs,endedAt:startTs+workMs,workMs,pausedMs:0});
+ hide('sessionFormCard');save()}
+function deleteSession(){
+ if(!confirm('Supprimer cette séance ? C’est définitif.'))return;
+ db.sessions=db.sessions.filter(x=>x.id!==editingSession);hide('sessionFormCard');save()}
+
+/* ---------- Sauvegarde ---------- */
+async function exportBackup(){
+ const name='JARVIS_TATTOO_sauvegarde_'+new Date().toISOString().slice(0,10)+'.json';
+ const json=JSON.stringify(db,null,2);
+ try{
+  const file=new File([json],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sauvegarde JARVIS TATTOO'});markExported();return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);markExported()}
+function markExported(){db.lastExport=Date.now();save()}
+async function importBackup(e){
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const data=JSON.parse(await f.text());
+  if(!Array.isArray(data.clients)||!Array.isArray(data.projects)||!Array.isArray(data.sessions))throw Error();
+  if(confirm('Remplacer toutes les données actuelles par cette sauvegarde ?')){db=normalize(data);save();alert('Sauvegarde restaurée.')}
+ }catch(err){alert('Fichier de sauvegarde invalide.')}
+ e.target.value=''}
+
+/* ---------- Branchements ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('startBtn').onclick=start;$('pauseBtn').onclick=pause;$('stopBtn').onclick=stop;
+$('homeProject').onchange=e=>{db.selectedProject=e.target.value||null;save()};
+$('quickToggle').onclick=()=>{const q=$('quickCard');q.classList.toggle('hidden');if(!q.classList.contains('hidden'))$('qClient').focus()};
+$('qSave').onclick=quickCreate;$('qCancel').onclick=()=>hide('quickCard');
+$('addClientBtn').onclick=()=>openClientForm(null);$('saveClientBtn').onclick=saveClient;$('cancelClientBtn').onclick=()=>hide('clientFormCard');$('deleteClientBtn').onclick=deleteClient;
+$('saveProjectBtn').onclick=saveProject;$('cancelProjectBtn').onclick=()=>hide('projectFormCard');$('deleteProjectBtn').onclick=deleteProject;
+$('clientSearch').oninput=renderClients;
+$('addSessionBtn').onclick=()=>openSessionForm(null);$('saveSessionBtn').onclick=saveSession;$('cancelSessionBtn').onclick=()=>hide('sessionFormCard');$('deleteSessionBtn').onclick=deleteSession;
+$('currency').onchange=e=>{db.settings.currency=e.target.value.trim();save()};
+$('exportBtn').onclick=exportBackup;$('backupWarnBtn').onclick=exportBackup;
+$('importFile').onchange=importBackup;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+function offlineStatus(t,ok){$('offlineStatus').textContent=t;$('offlineStatus').style.color=ok?'var(--green)':''}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>offlineStatus('✓ Mode hors ligne prêt : l’appli s’ouvre sans internet.',true)).catch(()=>offlineStatus('Mode hors ligne indisponible pour le moment.'));
+ offlineStatus('Préparation du mode hors ligne…');
+}else offlineStatus(location.protocol==='file:'?'Fichier ouvert en local : marche sans internet, mais mets l’appli en ligne pour protéger tes données.':'Mode hors ligne non pris en charge par ce navigateur.');
+
+function tickClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})}
+setInterval(()=>{tickClock();renderTimer();renderStats()},1000);
+tickClock();renderAll();
+</script>
+</body>
+</html>
